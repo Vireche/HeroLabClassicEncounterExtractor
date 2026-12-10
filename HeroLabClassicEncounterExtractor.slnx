@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HlcExtractor.Core/HlcExtractor.Core.csproj" />
+    <Project Path="src/HlcExtractor/HlcExtractor.csproj" />
+    <Project Path="src/HloUploader/HloUploader.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HlcExtractor.Core.Tests/HlcExtractor.Core.Tests.csproj" />
+    <Project Path="tests/HlcExtractor.Gui.Tests/HlcExtractor.Gui.Tests.csproj" />
+  </Folder>
+</Solution>
