@@ -20,6 +20,14 @@ further adjustments. Start with a test campaign and check results manually.
 - For building: the .NET 8 SDK and the .NET Framework compiler included with
   Windows. The build restores the WebView2 package.
 
+## Releases
+
+Publishing a GitHub release runs the Windows build and tests, then attaches
+`HeroLabClassicEncounterExtractor-windows-x64.zip` to the release. Extract the
+entire archive and run the applications from its `artifacts` folder; keep the
+files and subfolders together. The runtime and Classic requirements above still
+apply. The automated tests do not include licensed Hero Lab content.
+
 ## Build
 
 Run `build.cmd` from the project directory. It builds the converter helpers and

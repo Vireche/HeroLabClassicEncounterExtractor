@@ -1,0 +1,44 @@
+name: Build release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name }}
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Test core
+        run: dotnet test tests\HlcExtractor.Core.Tests\HlcExtractor.Core.Tests.csproj -c Release
+
+      - name: Test applications
+        run: dotnet test tests\HlcExtractor.Gui.Tests\HlcExtractor.Gui.Tests.csproj -c Release
+
+      - name: Build applications
+        shell: cmd
+        run: call build.cmd
+
+      - name: Package release
+        shell: pwsh
+        run: |
+          Compress-Archive -Path artifacts, README.md, LICENSE, ARCHIVELIB-LICENSE.md -DestinationPath HeroLabClassicEncounterExtractor-windows-x64.zip
+
+      - name: Attach release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$env:RELEASE_TAG" HeroLabClassicEncounterExtractor-windows-x64.zip --clobber
