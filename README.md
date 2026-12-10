@@ -68,6 +68,10 @@ shorter name when an encounter name is 50 characters or longer, and asks whether
 to skip existing encounters rather than overwriting them. Do not navigate or
 interact with the embedded browser while an upload is in progress.
 
+Example of an imported folder hierarchy in HLO's Prepared Encounters:
+
+![Prepared Encounters showing an imported chapter and its nested folders](docs/prepared-encounters-example.png)
+
 The uploader keeps a local job journal in
 `%LOCALAPPDATA%\HlcEncounterUploader\jobs`. If an upload is interrupted, inspect
 the campaign and journal before attempting recovery: a partially created
