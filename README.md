@@ -52,7 +52,8 @@ for HLO, or uncheck it to extract the original portfolios. The extractor preserv
 the library's folder hierarchy and verifies each entry's size and checksum.
 
 Conversion uses the locally installed Classic executable and its running licensed
-session. The helper copies a required routine from the verified executable at
+session. Be sure to have Herolab running and the pathfinder game system loaded
+The helper copies a required routine from the verified executable at
 runtime; that routine is not included in this project. Check
 `conversion-report.txt` for failures. Conversion and HLO compatibility are not
 guaranteed for all libraries, characters, or Classic versions. Keep your
